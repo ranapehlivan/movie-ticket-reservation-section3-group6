@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Showtimes | CineReserve{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-link">
+    &larr; Back to Dashboard
+</a>
+
+<section class="section">
+
+    <p class="eyebrow">ADMINISTRATION PANEL</p>
+    <h1>Manage Showtimes</h1>
+    <p class="muted">Create and manage movie screenings.</p>
+
+    <div class="form-card">
+
+        <h2>Add New Showtime</h2>
+
+        <form method="POST"
+              action="{{ url_for('add_showtime') }}"
+              class="form-stack">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ session.get('csrf_token', '') }}">
+
+            <label>Movie</label>
+            <select name="movie_id" required>
+
+                {% for movie in movies %}
+                    <option value="{{ movie.movie_id }}">
+                        {{ movie.title }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Cinema Hall</label>
+            <select name="hall_id" required>
+
+                {% for hall in halls %}
+                    <option value="{{ hall.hall_id }}">
+                        {{ hall.hall_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Screening Date</label>
+            <input type="date" name="screening_date" required>
+
+            <label>Start Time</label>
+            <input type="time" name="start_time" required>
+
+            <button type="submit" class="btn btn-primary">
+                Add Showtime
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Scheduled Showtimes</h2>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Movie</th>
+                    <th>Hall</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for showtime in showtimes %}
+
+                <tr>
+
+                    <td>{{ showtime.showtime_id }}</td>
+                    <td>{{ showtime.title }}</td>
+                    <td>{{ showtime.hall_name }}</td>
+                    <td>{{ showtime.screening_date }}</td>
+                    <td>{{ showtime.start_time.strftime('%H:%M') }}</td>
+
+                    <td>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_showtime', showtime_id=showtime.showtime_id) }}"
+                              onsubmit="return confirm('Delete this showtime?');">
+
+                            <input type="hidden" name="csrf_token"
+                                   value="{{ session.get('csrf_token', '') }}">
+
+                            <button type="submit" class="btn btn-danger">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">No showtimes found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

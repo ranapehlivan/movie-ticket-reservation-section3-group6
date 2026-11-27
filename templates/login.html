@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Login | CineReserve{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Sign In</h1>
+        <p class="muted">Your next cinema experience awaits.</p>
+
+        <form method="POST" class="form-stack">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ session.get('csrf_token', '') }}">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="btn btn-primary">
+                Sign In
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create Account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Select Seats | CineReserve{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('movie_detail', movie_id=showtime.movie_id) }}"
+   class="back-link">
+    &larr; Back to Movie
+</a>
+
+<section class="section">
+
+    <p class="eyebrow">BOOK YOUR EXPERIENCE</p>
+    <h1>{{ showtime.title }}</h1>
+
+    <p class="muted">
+        {{ showtime.hall_name }} |
+        {{ showtime.screening_date }} |
+        {{ showtime.start_time.strftime('%H:%M') }}
+    </p>
+
+    {% set prices = {
+        'Scarface': 200,
+        'Psycho': 200,
+        'Obsession': 450,
+        'Ayla': 200,
+        'Titanic': 300
+    } %}
+
+    <form method="POST"
+          action="{{ url_for('book_ticket', showtime_id=showtime.showtime_id) }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ session.get('csrf_token', '') }}">
+
+        <div class="cinema-layout">
+
+            <div class="cinema-screen">SCREEN</div>
+
+            <div class="seat-grid">
+
+                {% for row in seats|groupby('row_number') %}
+
+                <div class="seat-row">
+
+                    {% for seat in row.list %}
+
+                    <label class="seat {% if seat.booked %}booked{% endif %}">
+
+                        <input type="radio"
+                               name="seat_id"
+                               value="{{ seat.seat_id }}"
+                               {% if seat.booked %}disabled{% endif %}
+                               required>
+
+                        <span>
+                            {{ seat.row_number }}{{ seat.seat_number }}
+                        </span>
+
+                    </label>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="seat-legend">
+                <span class="legend-available">Available</span>
+                <span class="legend-booked">Booked</span>
+                <span class="legend-selected">Selected</span>
+            </div>
+
+        </div>
+
+        <div class="payment-card">
+
+            <h2>Payment Details</h2>
+
+            <p>Ticket Price:
+                <strong>{{ prices.get(showtime.title, 200) }} TL</strong>
+            </p>
+
+            <label for="payment_method">Payment Method</label>
+
+            <select id="payment_method"
+                    name="payment_method" required>
+
+                <option value="">Select Payment Method</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Online Wallet">Online Wallet</option>
+
+            </select>
+
+            <p class="muted">
+                This is a simulated payment.
+                No real money will be charged.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+                Confirm Reservation
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

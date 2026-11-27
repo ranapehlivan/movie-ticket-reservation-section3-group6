@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Sales Reports | CineReserve{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-link">
+    &larr; Back to Dashboard
+</a>
+
+<section class="section">
+
+    <p class="eyebrow">ANALYTICS & PERFORMANCE</p>
+    <h1>Sales Reports</h1>
+
+    <p class="muted">
+        Monitor ticket sales, revenue and cinema occupancy.
+    </p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Tickets Sold</p>
+            <h2>{{ sales|sum(attribute='tickets_sold') }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Revenue</p>
+            <h2>{{ sales|sum(attribute='revenue') }} TL</h2>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Revenue by Movie</h2>
+
+    {% set max_revenue = sales|map(attribute='revenue')|max if sales else 0 %}
+
+    <div class="report-card">
+
+        {% for movie in sales %}
+
+        <div class="chart-item">
+
+            <div class="chart-label">
+                <strong>{{ movie.title }}</strong>
+                <span>{{ movie.revenue }} TL</span>
+            </div>
+
+            <div class="chart-track">
+
+                <div class="chart-fill"
+                     style="width: {{ (movie.revenue / max_revenue * 100) if max_revenue else 0 }}%;">
+                </div>
+
+            </div>
+
+            <small>{{ movie.tickets_sold }} ticket(s) sold</small>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Movie Sales Summary</h2>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Tickets Sold</th>
+                    <th>Total Revenue</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for movie in sales %}
+
+                <tr>
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.tickets_sold }}</td>
+                    <td>{{ movie.revenue }} TL</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Hall Occupancy Report</h2>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Hall</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Capacity</th>
+                    <th>Booked Seats</th>
+                    <th>Occupancy</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in occupancy %}
+
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.hall_name }}</td>
+                    <td>{{ item.screening_date }}</td>
+                    <td>{{ item.start_time.strftime('%H:%M') }}</td>
+                    <td>{{ item.total_capacity }}</td>
+                    <td>{{ item.booked_seats }}</td>
+                    <td>{{ item.occupancy }}%</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | CineReserve{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <p class="eyebrow">ADMINISTRATION PANEL</p>
+    <h1>Admin Dashboard</h1>
+
+    <p class="muted">
+        Manage your cinema and monitor system performance.
+    </p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Movies</p>
+            <h2>{{ movies|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Registered Users</p>
+            <h2>{{ customer_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Tickets Sold</p>
+            <h2>{{ ticket_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Revenue</p>
+            <h2>{{ revenue }} TL</h2>
+        </div>
+
+    </div>
+
+    <div class="admin-navigation">
+
+        <a class="btn btn-outline"
+           href="{{ url_for('manage_showtimes') }}">
+            Manage Showtimes
+        </a>
+
+        <a class="btn btn-outline"
+           href="{{ url_for('manage_halls') }}">
+            Manage Halls
+        </a>
+
+        <a class="btn btn-outline"
+           href="{{ url_for('sales_reports') }}">
+            Sales Reports
+        </a>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-header">
+
+        <h2>Movie Management</h2>
+
+        <a href="{{ url_for('add_movie') }}"
+           class="btn btn-primary">
+            + Add Movie
+        </a>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Movie Title</th>
+                    <th>Genre</th>
+                    <th>Duration</th>
+                    <th>Release Date</th>
+                    <th>Director</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for movie in movies %}
+
+                <tr>
+
+                    <td>{{ movie.movie_id }}</td>
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.duration }} min</td>
+                    <td>{{ movie.release_date }}</td>
+                    <td>{{ movie.director }}</td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a class="btn btn-outline"
+                               href="{{ url_for('edit_movie', movie_id=movie.movie_id) }}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('delete_movie', movie_id=movie.movie_id) }}"
+                                  onsubmit="return confirm('Delete this movie?');">
+
+                                <input type="hidden" name="csrf_token"
+                                       value="{{ session.get('csrf_token', '') }}">
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">No movies found.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

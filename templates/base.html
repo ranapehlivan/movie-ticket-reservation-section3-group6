@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CineReserve{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="{{ url_for('home') }}">
+            CINE<span>RESERVE</span>
+        </a>
+
+        <nav>
+            {% if session.get('customer_id') %}
+
+                <a href="{{ url_for('home') }}">Movies</a>
+                <a href="{{ url_for('my_tickets') }}">My Tickets</a>
+
+                {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('manage_showtimes') }}">Showtimes</a>
+                    <a href="{{ url_for('manage_halls') }}">Halls</a>
+                    <a href="{{ url_for('sales_reports') }}">Reports</a>
+                {% endif %}
+
+                <span class="user-name">
+                    {{ session.get('first_name') }}
+                </span>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ session.get('csrf_token', '') }}">
+                    <button class="btn btn-outline" type="submit">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer>
+        <p>CineReserve | Movie Ticket Reservation System</p>
+        <p>CMPE341 - Database Design and Management</p>
+    </footer>
+
+</body>
+</html>

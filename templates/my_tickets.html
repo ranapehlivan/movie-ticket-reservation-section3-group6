@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}My Tickets | CineReserve{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <p class="eyebrow">YOUR CINEMA EXPERIENCE</p>
+    <h1>My Tickets</h1>
+
+    <p class="muted">
+        View and manage your movie reservations.
+    </p>
+
+    <div class="ticket-grid">
+
+        {% for ticket in tickets %}
+
+        <article class="ticket-card">
+
+            <div class="ticket-header">
+
+                <span> CINERESERVE </span>
+
+                {% if ticket.is_active %}
+                    <span class="status active">Active</span>
+                {% else %}
+                    <span class="status expired">Past</span>
+                {% endif %}
+
+            </div>
+
+            <h2>{{ ticket.title }}</h2>
+
+            <div class="ticket-details">
+
+                <div>
+                    <small>Ticket Number</small>
+                    <strong>#{{ ticket.ticket_id }}</strong>
+                </div>
+
+                <div>
+                    <small>Cinema Hall</small>
+                    <strong>{{ ticket.hall_name }}</strong>
+                </div>
+
+                <div>
+                    <small>Date</small>
+                    <strong>{{ ticket.screening_date }}</strong>
+                </div>
+
+                <div>
+                    <small>Time</small>
+                    <strong>{{ ticket.start_time.strftime('%H:%M') }}</strong>
+                </div>
+
+                <div>
+                    <small>Seat</small>
+                    <strong>
+                        {{ ticket.row_number }}{{ ticket.seat_number }}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Price</small>
+                    <strong>{{ ticket.price }} TL</strong>
+                </div>
+
+                <div>
+                    <small>Payment Method</small>
+                    <strong>{{ ticket.payment_method }}</strong>
+                </div>
+
+                <div>
+                    <small>Payment Status</small>
+                    <strong>{{ ticket.transaction_status }}</strong>
+                </div>
+
+            </div>
+
+            {% if ticket.is_active %}
+
+            <form method="POST"
+                  action="{{ url_for('cancel_ticket', ticket_id=ticket.ticket_id) }}"
+                  onsubmit="return confirm('Cancel this reservation?');">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ session.get('csrf_token', '') }}">
+
+                <button type="submit" class="btn btn-danger">
+                    Cancel Reservation
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h2>No tickets yet</h2>
+            <p>Book your first cinema experience.</p>
+
+            <a href="{{ url_for('home') }}" class="btn btn-primary">
+                Explore Movies
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

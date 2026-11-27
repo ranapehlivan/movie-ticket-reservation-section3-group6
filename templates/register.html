@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Register | CineReserve{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <p class="eyebrow">JOIN CINERESERVE</p>
+        <h1>Create Account</h1>
+        <p class="muted">Your seat is waiting for you.</p>
+
+        <form method="POST" class="form-stack">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ session.get('csrf_token', '') }}">
+
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name"
+                   name="first_name" maxlength="50" required>
+
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name"
+                   name="last_name" maxlength="50" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   name="email" maxlength="100" required>
+
+            <label for="phone">Phone Number (Optional)</label>
+            <input type="tel" id="phone"
+                   name="phone" maxlength="20">
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   name="password" minlength="8"
+                   placeholder="At least 8 characters" required>
+
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

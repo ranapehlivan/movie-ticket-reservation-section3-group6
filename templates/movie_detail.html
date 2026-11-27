@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} | CineReserve{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('home') }}" class="back-link">
+    &larr; Back to Movies
+</a>
+
+<section class="movie-detail">
+
+    <div class="movie-poster poster-{{ movie.movie_id }}">
+        <span class="poster-label">CINERESERVE</span>
+        <h2>{{ movie.title }}</h2>
+    </div>
+
+    <div class="detail-info">
+
+        <p class="eyebrow">MOVIE DETAILS</p>
+
+        <h1>{{ movie.title }}</h1>
+
+        <p class="muted">
+            {{ movie.genre }} | {{ movie.duration }} min
+        </p>
+
+        <p><strong>Director:</strong> {{ movie.director }}</p>
+
+        <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+
+        <h3>Synopsis</h3>
+
+        <p>{{ movie.synopsis }}</p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Available Showtimes</h2>
+
+    <div class="showtime-list">
+
+        {% for showtime in showtimes %}
+
+        <div class="showtime-card">
+
+            <div>
+                <h3>{{ showtime.hall_name }}</h3>
+                <p>{{ showtime.screening_date }}</p>
+                <p>{{ showtime.start_time.strftime('%H:%M') }}</p>
+            </div>
+
+            <a class="btn btn-primary"
+               href="{{ url_for('select_seat', showtime_id=showtime.showtime_id) }}">
+                Select Seats
+            </a>
+
+        </div>
+
+        {% else %}
+
+            <p>No showtimes available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

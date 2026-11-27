@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ 'Edit Movie' if movie else 'Add Movie' }} | CineReserve
+{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-link">
+    &larr; Back to Dashboard
+</a>
+
+<section class="section">
+
+    <div class="form-card">
+
+        <p class="eyebrow">MOVIE MANAGEMENT</p>
+
+        <h1>{{ 'Edit Movie' if movie else 'Add New Movie' }}</h1>
+
+        <form method="POST" class="form-stack">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ session.get('csrf_token', '') }}">
+
+            <label for="title">Movie Title</label>
+
+            <input type="text" id="title" name="title"
+                   maxlength="150"
+                   value="{{ movie.title if movie else '' }}"
+                   required>
+
+            <label for="genre">Genre</label>
+
+            <input type="text" id="genre" name="genre"
+                   maxlength="50"
+                   value="{{ (movie.genre or '') if movie else '' }}"
+                   required>
+
+            <label for="duration">Duration (Minutes)</label>
+
+            <input type="number" id="duration" name="duration"
+                   min="1"
+                   value="{{ movie.duration if movie else '' }}"
+                   required>
+
+            <label for="release_date">Release Date</label>
+
+            <input type="date" id="release_date"
+                   name="release_date"
+                   value="{{ movie.release_date if movie and movie.release_date else '' }}">
+
+            <label for="director">Director</label>
+
+            <input type="text" id="director" name="director"
+                   maxlength="100"
+                   value="{{ (movie.director or '') if movie else '' }}">
+
+            <label for="synopsis">Synopsis</label>
+
+            <textarea id="synopsis" name="synopsis"
+                      rows="5">{{ (movie.synopsis or '') if movie else '' }}</textarea>
+
+            <button type="submit" class="btn btn-primary">
+                {{ 'Save Changes' if movie else 'Add Movie' }}
+            </button>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="btn btn-outline">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

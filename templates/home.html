@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Movies | CineReserve{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="eyebrow">YOUR NEXT CINEMA EXPERIENCE</p>
+    <h1>The big screen awaits.</h1>
+    <p>Discover movies. Choose your seat. Enjoy the show.</p>
+    <a href="#movies" class="btn btn-primary">Explore Movies</a>
+</section>
+
+<section id="movies">
+
+    <h2>Now Showing</h2>
+
+    <form method="GET" class="filter-bar">
+
+        <input type="text" name="search"
+               placeholder="Search movies..."
+               value="{{ search }}">
+
+        <select name="genre">
+            <option value="">All Genres</option>
+
+            {% for genre in genres %}
+                <option value="{{ genre.genre }}"
+                    {% if selected_genre == genre.genre %}
+                        selected
+                    {% endif %}>
+                    {{ genre.genre }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <input type="date" name="release_date"
+               value="{{ release_date }}">
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ url_for('home') }}" class="btn btn-outline">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+        <article class="movie-card">
+
+            <div class="movie-poster poster-{{ movie.movie_id }}">
+                <span class="poster-label">CINERESERVE</span>
+                <h2>{{ movie.title }}</h2>
+                <span>{{ movie.release_date.year if movie.release_date else '' }}</span>
+            </div>
+
+            <div class="movie-info">
+
+                <h3>{{ movie.title }}</h3>
+
+                <p class="muted">
+                    {{ movie.genre }} | {{ movie.duration }} min
+                </p>
+
+                <p>{{ movie.synopsis or '' }}</p>
+
+                <a class="btn btn-primary"
+                   href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}">
+                    View Showtimes
+                </a>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+            <p>No movies found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

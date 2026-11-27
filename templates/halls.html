@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Halls | CineReserve{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-link">
+    &larr; Back to Dashboard
+</a>
+
+<section class="section">
+
+    <p class="eyebrow">ADMINISTRATION PANEL</p>
+    <h1>Manage Cinema Halls</h1>
+
+    <p class="muted">
+        View cinema halls and update their seating capacities.
+    </p>
+
+    <div class="hall-grid">
+
+        {% for hall in halls %}
+
+        <article class="hall-card">
+
+            <p class="eyebrow">HALL #{{ hall.hall_id }}</p>
+
+            <h2>{{ hall.hall_name }}</h2>
+
+            <p>Total Capacity: <strong>{{ hall.total_capacity }}</strong></p>
+
+            <p>Registered Seats: <strong>{{ hall.seat_count }}</strong></p>
+
+            <form method="POST"
+                  action="{{ url_for('update_hall', hall_id=hall.hall_id) }}"
+                  class="form-stack">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ session.get('csrf_token', '') }}">
+
+                <label>Update Capacity</label>
+
+                <input type="number"
+                       name="total_capacity"
+                       min="{{ [hall.seat_count, 1]|max }}"
+                       value="{{ hall.total_capacity }}"
+                       required>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
