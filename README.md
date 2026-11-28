@@ -22,7 +22,7 @@ Requirements: Git, Docker and Docker Compose.
 ```bash
 git clone https://github.com/ranapehlivan/movie-ticket-reservation-section3-group6.git
 cd movie-ticket-reservation-section3-group6
-docker compose up --build
+docker compose up
 ```
 
 Open the application in your browser:
