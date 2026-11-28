@@ -88,8 +88,27 @@ The database contains seven relational tables:
 - Demo credentials are not intended for production use.
 
 ## Deployment
+## Cloud Deployment
 
-Cloud deployment information will be added after server configuration.
+The application is deployed on a Microsoft Azure
+virtual machine.
+
+- Region: South Africa North
+- Operating System: Ubuntu Server 24.04 LTS
+- Virtual Machine Size: Standard B2ls_v2
+- CPU: 2 vCPUs
+- RAM: 4 GB
+- Deployment: Docker Compose
+- Application Port: 8000
+
+### Live Application
+
+http://102.37.106.146:8000
+
+The application is available for academic demonstration
+and testing purposes. Payments are simulated.
+The deployment uses HTTP and is not intended for
+production use.
 
 ## Stop the Application
 
